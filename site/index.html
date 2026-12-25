@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrepShelf: free PDFs for IELTS and admission exams</title>
+<meta name="description" content="Free question papers, practice tests, notes and books for IELTS and university admission. Open any PDF without an account, or share your own.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html" data-site-name>PrepShelf</a>
+  <a class="btn" href="share.html">Share a PDF</a>
+</header>
+<main>
+  <section class="sheet compact">
+    <h1>Free PDFs for IELTS and admission exams</h1>
+    <p class="lead">Fill a bubble to find yours. No account needed.</p>
+    <form id="finder">
+      <fieldset><legend>1. Which exam are you taking?</legend><div class="row" id="exam"></div></fieldset>
+      <fieldset><legend>2. What do you need?</legend><div class="row" id="kind"></div></fieldset>
+      <div class="field"><label for="search">3. Any topic or year?</label>
+        <input id="search" type="search" placeholder="Physics, grammar, 2025" autocomplete="off"></div>
+    </form>
+  </section>
+  <section class="page" id="results" aria-labelledby="count">
+    <h2 id="count" aria-live="polite">Loading PDFs…</h2>
+    <ul class="papers" id="list"></ul>
+    <div id="empty" class="empty" hidden></div>
+    <button id="more" class="btn" type="button" hidden>Show more PDFs</button>
+    <noscript>Turn on JavaScript to see the PDFs.</noscript>
+  </section>
+  <section class="page how" aria-labelledby="how">
+    <h2 id="how">Have a PDF that helped you?</h2>
+    <ol>
+      <li><strong>Send it.</strong> Upload the PDF or paste a link. It takes a minute.</li>
+      <li><strong>We check it.</strong> A person looks at every PDF before it appears.</li>
+      <li><strong>Everyone can open it.</strong> The next candidate finds it here for free.</li>
+    </ol>
+    <a class="btn" href="share.html">Share a PDF</a>
+  </section>
+</main>
+<footer class="page">
+  <p>Own something listed here and want it removed? Press Report on that PDF and we will take it down.</p>
+  <a href="admin.html">Admin</a>
+</footer>
+<dialog id="report" aria-labelledby="report-head">
+  <form>
+    <h2 id="report-head">Report a problem</h2>
+    <p id="report-title"></p>
+    <label for="reason">What is wrong with it?</label>
+    <textarea id="reason" name="reason" rows="4" minlength="3" maxlength="500" required placeholder="Wrong file, broken link, copyright…"></textarea>
+    <div class="actions"><button class="btn" type="submit">Send report</button><button class="quiet" type="button" id="cancel-report">Cancel</button></div>
+  </form>
+</dialog>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

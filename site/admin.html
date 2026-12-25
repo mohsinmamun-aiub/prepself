@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | PrepShelf</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html" data-site-name>PrepShelf</a>
+  <button id="out" class="quiet" type="button" hidden>Sign out</button>
+</header>
+<main class="page">
+  <h1>Review PDFs</h1>
+  <p id="error" class="error" role="alert" hidden></p>
+  <form id="login" class="login" hidden>
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn" type="submit">Sign in</button>
+  </form>
+  <div id="desk" hidden>
+    <div class="tabs">
+      <button type="button" data-tab="pending">Waiting <span>0</span></button>
+      <button type="button" data-tab="approved">Live <span>0</span></button>
+      <button type="button" data-tab="reports">Reports <span>0</span></button>
+    </div>
+    <ul class="papers" id="list"></ul>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

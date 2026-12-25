@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share a PDF | PrepShelf</title>
+<meta name="description" content="Share a PDF that helps other exam candidates.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html" data-site-name>PrepShelf</a>
+  <a href="index.html">Find PDFs</a>
+</header>
+<main class="sheet">
+  <div id="intro">
+    <h1>Share a PDF</h1>
+    <p class="lead">We check every PDF before it appears on the site. No account needed.</p>
+  </div>
+  <form id="share">
+    <fieldset><legend>1. Add your PDF</legend>
+      <div class="choice">
+        <label><input type="radio" name="source" value="file" checked> Upload a file</label>
+        <label><input type="radio" name="source" value="link"> Paste a link</label>
+      </div>
+      <div id="file-box" class="field"><label for="file">PDF file, up to 20 MB</label><input id="file" name="file" type="file" accept="application/pdf,.pdf"></div>
+      <div id="link-box" class="field" hidden><label for="link">Google Drive or web link. Make sure anyone can open it.</label><input id="link" name="link" type="url" maxlength="500" placeholder="https://"></div>
+    </fieldset>
+    <fieldset><legend>2. Which exam is it for?</legend><div class="row" id="exam"></div></fieldset>
+    <fieldset><legend>3. What type is it?</legend><div class="row" id="kind"></div></fieldset>
+    <fieldset><legend>4. Describe it</legend>
+      <div class="field"><label for="title">Title</label><input id="title" name="title" minlength="3" maxlength="140" required placeholder="Physics question paper with answers"></div>
+      <div class="field"><label for="description">What is inside? (optional)</label><textarea id="description" name="description" rows="3" maxlength="400"></textarea></div>
+      <div class="two">
+        <div class="field"><label for="year">Year (optional)</label><input id="year" name="year" type="number" min="1950" max="2100" inputmode="numeric"></div>
+        <div class="field"><label for="shared_by">Your name, shown publicly (optional)</label><input id="shared_by" name="shared_by" maxlength="60"></div>
+      </div>
+    </fieldset>
+    <label class="agree"><input type="checkbox" name="agree" required> I made this PDF, or I have permission to share it. It is not a pirated book.</label>
+    <p id="error" class="error" role="alert" tabindex="-1" hidden></p>
+    <button id="send" class="btn" type="submit">Send for review</button>
+  </form>
+  <div id="done" hidden>
+    <h1 tabindex="-1">Sent for review</h1>
+    <p class="lead"><strong id="done-title"></strong> will appear on the site after we check it. Thank you for helping the next candidate.</p>
+    <div class="actions"><button id="another" class="btn" type="button">Share another PDF</button><a href="index.html">Find PDFs</a></div>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/share.js"></script>
+</body>
+</html>

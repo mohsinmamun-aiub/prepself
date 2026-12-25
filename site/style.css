@@ -1,0 +1,146 @@
+/* Look: an exam answer sheet. Pink drop-out ink, black timing marks, pencil-filled bubbles. */
+:root {
+  --paper: #fff;
+  --tint: #fde8f0;
+  --ink: #b81d5b;      /* sheet lines and labels */
+  --rule: #efb3cb;
+  --pencil: #2f2e33;
+  --pen: #1b3fb5;      /* ballpoint blue: everything you can press */
+  --soft: #5d5a63;
+  --gap: clamp(1.25rem, 4vw, 3rem);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--pencil); font: 400 1.125rem/1.5 "Anek Latin", "Anek Bangla", system-ui, sans-serif; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 5.2vw, 4rem); font-weight: 750; font-stretch: 82%; letter-spacing: -.015em; max-width: 20em; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; font-stretch: 88%; }
+a { color: var(--pen); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; }
+button, input, textarea, select { font: inherit; color: inherit; }
+
+.preview { background: var(--pencil); color: #fff; padding: .5rem var(--gap); font-size: 1rem; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem var(--gap); }
+.brand { font-size: 1.6rem; font-weight: 800; font-stretch: 82%; color: var(--pencil); text-decoration: none; }
+
+.btn { display: inline-block; background: var(--pen); color: #fff; border: 0; border-radius: 6px; padding: .6rem 1.1rem; font-weight: 600; line-height: 1.4; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.btn:hover { background: #122c85; }
+.quiet { background: none; border: 0; padding: .6rem .5rem; color: var(--pen); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.danger { color: #a51212; }
+button:disabled { opacity: .55; cursor: wait; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+
+/* The sheet, with timing marks printed down its left edge */
+.sheet { position: relative; background: var(--tint); padding: clamp(1.75rem, 3.5vw, 2.75rem) var(--gap) clamp(2rem, 4vw, 3rem) calc(var(--gap) + 2.25rem); }
+.sheet::before { content: ""; position: absolute; left: 0; top: 1.5rem; bottom: 1.5rem; width: 1.6rem; background: repeating-linear-gradient(#000 0 .6rem, transparent .6rem 2.1rem); }
+.lead { font-size: 1.3rem; max-width: 36em; margin-top: 1rem; }
+.sheet form { margin-top: 2rem; max-width: 68rem; }
+fieldset { border: 0; border-top: 2px solid var(--rule); margin: 0; padding: 1.1rem 0 1.3rem; min-width: 0; }
+legend { float: left; width: 100%; padding: 0; margin-bottom: .7rem; }
+legend + * { clear: both; }
+legend, #finder .field label { font-weight: 650; color: var(--ink); font-size: 1.2rem; }
+#finder .field { border-top: 2px solid var(--rule); padding-top: 1.1rem; }
+.row { display: flex; flex-wrap: wrap; gap: .35rem 1.6rem; }
+
+.bubble { position: relative; display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; cursor: pointer; }
+.bubble input { position: absolute; opacity: 0; width: 2.1rem; height: 2.1rem; margin: 0; cursor: pointer; }
+.ring { position: relative; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; flex: none; border: 2px solid var(--ink); border-radius: 50%; background: #fff; color: var(--ink); font-size: 1rem; font-weight: 600; line-height: 1; overflow: hidden; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ring path { fill: none; stroke: var(--pencil); stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100 200; stroke-dashoffset: 101; visibility: hidden; }
+.bubble:hover .ring { background: var(--rule); }
+.bubble input:checked + .ring { border-color: var(--pencil); }
+.bubble input:checked + .ring path { visibility: visible; stroke-dashoffset: 0; transition: stroke-dashoffset .4s ease-out; }
+.bubble input:checked ~ span:last-child { font-weight: 700; }
+.bubble input:focus-visible + .ring { outline: 3px solid var(--pen); outline-offset: 3px; }
+
+.field { display: grid; gap: .35rem; margin-bottom: 1rem; }
+input:not([type=radio], [type=checkbox]), textarea, select { width: 100%; padding: .65rem .8rem; background: #fff; border: 2px solid var(--ink); border-radius: 4px; }
+input::placeholder, textarea::placeholder { color: #75717b; }
+#search { max-width: 34rem; }
+.two { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; align-items: end; }
+.choice { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-bottom: .9rem; }
+.choice label, .agree { display: flex; align-items: flex-start; gap: .6rem; min-height: 32px; cursor: pointer; }
+.choice input, .agree input { accent-color: var(--pencil); width: 1.25rem; height: 1.25rem; margin: .15rem 0 0; flex: none; }
+.agree { border-top: 2px solid var(--rule); padding: 1.1rem 0 1.4rem; }
+.sheet #share { max-width: 46rem; }
+.error { background: #fff; border-left: 6px solid #a51212; padding: .8rem 1rem; margin: 0 0 1.2rem; color: #8a0f0f; font-weight: 600; }
+#done .actions { margin-top: 1.5rem; }
+
+.page { padding: clamp(2rem, 5vw, 3.5rem) var(--gap); max-width: 76rem; }
+.papers { list-style: none; margin-top: 1rem; }
+.paper { display: grid; grid-template-columns: 1fr auto; gap: .75rem 2rem; align-items: center; padding: 1.15rem 0; border-bottom: 1px solid #d9d6dd; }
+.paper > div:first-child { min-width: 0; overflow-wrap: anywhere; }
+.paper h3 { font-size: 1.35rem; font-weight: 650; font-stretch: 92%; margin-bottom: .25rem; }
+.paper p { max-width: 42em; }
+.meta { color: var(--soft); font-size: 1rem; }
+#more { margin-top: 1.5rem; }
+.empty { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1.5rem 0; }
+.empty p { flex-basis: 100%; }
+.none { padding: 2rem 0; color: var(--soft); }
+.how { padding-top: 0; }
+.how ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem 2.5rem; margin: 1.2rem 0 1.6rem; padding-left: 1.3rem; }
+.how li::marker { color: var(--ink); font-weight: 700; }
+.how strong { display: block; font-size: 1.2rem; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; border-top: 1px solid #d9d6dd; padding-block: 1.5rem !important; margin-inline: var(--gap); padding-inline: 0 !important; color: var(--soft); font-size: 1rem; }
+
+.login { max-width: 24rem; margin-top: 1.5rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+.tabs button { background: #fff; border: 2px solid var(--ink); border-radius: 6px; padding: .45rem 1rem; cursor: pointer; font-weight: 600; color: var(--ink); }
+.tabs button[aria-pressed=true] { background: var(--pencil); border-color: var(--pencil); color: #fff; }
+.go { background: #116b3a; }
+.go:hover { background: #0b4c29; }
+details { margin-top: .5rem; }
+summary { color: var(--pen); cursor: pointer; width: fit-content; }
+details label { display: grid; gap: .2rem; margin: .6rem 0; }
+
+dialog { border: 0; border-radius: 6px; padding: 1.75rem; width: min(30rem, calc(100% - 2rem)); color: inherit; }
+dialog::backdrop { background: rgb(47 46 51 / .6); }
+dialog p { margin: .4rem 0 1rem; color: var(--soft); }
+dialog .actions { margin-top: 1rem; }
+.toast { position: fixed; left: 50%; bottom: 1.5rem; translate: -50% 0; width: max-content; max-width: calc(100% - 2rem); background: var(--pencil); color: #fff; padding: .8rem 1.2rem; border-radius: 6px; visibility: hidden; z-index: 5; }
+.toast.show { visibility: visible; }
+
+/* Home page: a short sheet, so PDFs show on the first screen */
+.compact { padding-block: 1.5rem .75rem; }
+.compact h1 { font-size: clamp(2rem, 4vw, 3rem); }
+.compact .lead { font-size: 1.15rem; margin-top: .4rem; }
+.compact form { margin-top: 1rem; max-width: none; }
+.compact fieldset, #finder .field { padding: .5rem 0; margin: 0; }
+.compact legend { width: 15.5rem; margin: 0; line-height: 44px; }
+.compact legend + .row { clear: none; row-gap: 0; }
+#finder .field { grid-template-columns: 15.5rem 1fr; gap: 0; align-items: center; }
+#finder .field label, .compact legend { font-size: 1.1rem; }
+#finder input[type=search] { padding-block: .4rem; }
+.compact + .page { padding-top: 1.5rem; }
+
+/* Exam label on each PDF, one colour per exam in config.js order */
+.labelled { grid-template-columns: 8.5rem 1fr auto; gap: .75rem 1.5rem; }
+.exam { justify-self: stretch; padding: .5rem .7rem; border-radius: 4px; font-weight: 700; line-height: 1.15; background: #e7e5ea; color: #3c3942; }
+.c0 { background: #fbd3e1; color: #861040; }
+.c1 { background: #d5defc; color: #17328f; }
+.c2 { background: #cdeed9; color: #0c5029; }
+.c3 { background: #fbe2b0; color: #6b4300; }
+.c4 { background: #e6d8fa; color: #532390; }
+
+@media (max-width: 40rem) {
+  .paper { grid-template-columns: 1fr; }
+  .two { grid-template-columns: 1fr; }
+  .sheet { padding-left: calc(var(--gap) + 1.1rem); }
+  .sheet::before { width: .9rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .75rem; line-height: 1.2; }
+}
+@media (max-width: 40rem) {
+  .labelled { grid-template-columns: 1fr; gap: .5rem; }
+  .exam { justify-self: start; padding: .25rem .6rem; }
+}
+@media (max-width: 64rem) {
+  .compact { padding-top: 1.1rem; }
+  .compact legend, #finder .field label { width: 100%; line-height: 1.5; }
+  #finder .field { grid-template-columns: 1fr; }
+  /* One sideways-scrolling line per question; the cut-off choice hints at more */
+  .compact .row { display: flex; flex-wrap: nowrap; gap: 1.1rem; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; clear: both; margin-right: calc(var(--gap) * -1); padding: 0 var(--gap) 0 4px; }
+  .compact .bubble { flex: none; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
